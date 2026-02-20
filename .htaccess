@@ -1,0 +1,25 @@
+# ============================================================
+# Fashion DSMS — Apache Configuration
+# ============================================================
+
+# Deny access to sensitive files
+<FilesMatch "\.(sql|md|env)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Deny access to config file directly
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Deny access to uploads directory listing
+Options -Indexes
+
+# PHP settings
+<IfModule mod_php.c>
+    php_value upload_max_filesize 12M
+    php_value post_max_size 15M
+    php_value max_execution_time 120
+</IfModule>
